@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dynamic To-Do List</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container app bg-white shadow-sm rounded my-4 p-4 text-center">
+        <h1 class="text-success">My To-Do List</h1>
+        <p>Organize your daily tasks efficiently.</p>
+
+        <div class="input-group">
+            <input id="taskInput" class="form-control" placeholder="Enter a new task...">
+            <button id="addBtn" class="btn btn-success">Add Task</button>
+        </div>
+
+        <div class="row my-4">
+            <div class="col"><h2 id="total" class="text-success">0</h2>Total Tasks</div>
+            <div class="col"><h2 id="pending" class="text-success">0</h2>Pending</div>
+            <div class="col"><h2 id="completed" class="text-success">0</h2>Completed</div>
+        </div>
+
+        <button class="btn btn-success filterBtn" data-filter="all">All</button>
+        <button class="btn btn-light filterBtn" data-filter="pending">Pending</button>
+        <button class="btn btn-light filterBtn" data-filter="completed">Completed</button>
+        <button id="clearBtn" class="btn btn-outline-danger">Clear Completed</button>
+
+        <h2 class="text-start mt-4">My Tasks</h2>
+        <ul id="taskList" class="list-group text-start"></ul>
+
+        <p class="mt-4">Web Application Programming Practical</p>
+    </div>
+
+    <div class="watermark">By Nikesh Baral</div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
