@@ -22,9 +22,10 @@ $(document).ready(function() {
 
             $("#productList").append(`
                 <div class="col-sm-6 col-md-4">
-                    <div class="card h-100 text-center p-3">
+                    <div class="card h-100 shadow-sm text-center p-3">
                         <div class="icon">${product.icon}</div>
                         <h5>${product.name}</h5>
+                        <p><span class="badge bg-secondary">${product.category}</span></p>
                         <p>Rs. ${product.price}</p>
                         <button class="btn btn-success addBtn mt-auto" data-id="${product.id}">Add to Cart</button>
                     </div>
@@ -69,7 +70,7 @@ $(document).ready(function() {
             cart.push({ id: id, name: product.name, price: product.price, quantity: 1 });
         }
 
-        $("#message").text("Added to cart!");
+        bootstrap.Toast.getOrCreateInstance("#cartToast").show();
         displayCart();
     });
 
@@ -77,14 +78,12 @@ $(document).ready(function() {
         let item = cart.find(c => c.id === $(this).data("id"));
         item.quantity--;
         cart = cart.filter(c => c.quantity > 0);
-        $("#message").text("");
         displayCart();
     });
 
     $("#cartList").on("click", ".removeBtn", function() {
         let id = $(this).data("id");
         cart = cart.filter(c => c.id !== id);
-        $("#message").text("");
         displayCart();
     });
 
@@ -95,7 +94,7 @@ $(document).ready(function() {
         }
         cart = [];
         displayCart();
-        $("#message").text("Order placed successfully!");
+        bootstrap.Modal.getOrCreateInstance("#orderModal").show();
     });
 
     $(".filterBtn").click(function() {
