@@ -1,0 +1,12 @@
+.icon {
+    font-size: 60px;
+}
+
+.watermark {
+    position: fixed;
+    right: 16px;
+    bottom: 12px;
+    font-weight: bold;
+    color: green;
+    opacity: 0.5;
+}

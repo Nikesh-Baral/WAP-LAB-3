@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kinau Kinau</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container my-4">
+        <h1 class="text-success text-center">Kinau Kinau</h1>
+        <p class="text-center">Simple online shopping.</p>
+
+        <input id="searchInput" class="form-control mb-3" placeholder="Search products...">
+
+        <div class="text-center mb-3">
+            <button class="btn btn-success filterBtn" data-filter="All">All</button>
+            <button class="btn btn-light filterBtn" data-filter="Electronics">Electronics</button>
+            <button class="btn btn-light filterBtn" data-filter="Clothing">Clothing</button>
+            <button class="btn btn-light filterBtn" data-filter="Books">Books</button>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div id="productList" class="row g-3"></div>
+            </div>
+
+            <div class="col-lg-4 mt-3 mt-lg-0">
+                <div class="card p-3">
+                    <h3>My Cart (<span id="count">0</span>)</h3>
+                    <ul id="cartList" class="list-group"></ul>
+                    <h4 class="mt-3">Total: Rs. <span id="total">0</span></h4>
+                    <button id="orderBtn" class="btn btn-success">Place Order</button>
+                    <p id="message" class="text-success mt-2"></p>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-center mt-4">Web Application Programming Practical</p>
+    </div>
+
+    <div class="watermark">By Nikesh Baral</div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
